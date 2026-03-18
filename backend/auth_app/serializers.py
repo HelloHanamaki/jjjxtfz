@@ -62,15 +62,12 @@ class UserLoginSerializer(serializers.Serializer):
             user = CustomUser.objects.get(phone=phone)
             print(f'找到用户: {user}')
             print(f'用户密码: {user.password}')
-            # 为了测试，暂时跳过密码验证
-            # if not user.check_password(password):
-            #     print('密码不匹配')
-            #     raise serializers.ValidationError({'error': '手机号或密码错误'})
-            print('密码匹配')
+            if not user.check_password(password):
+                 print('密码不匹配')
+                 raise serializers.ValidationError({'error': '手机号或密码错误'})
         except CustomUser.DoesNotExist:
             print('用户不存在')
             raise serializers.ValidationError({'error': '手机号或密码错误'})
-        
         attrs['user'] = user
         return attrs
 
