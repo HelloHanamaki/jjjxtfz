@@ -80,8 +80,16 @@ WSGI_APPLICATION = 'industry_platform.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.getenv('DB_NAME', 'industry_platform'),
+        'USER': os.getenv('DB_USER', 'root'),
+        'PASSWORD': os.getenv('DB_PASSWORD', '123456'),
+        'HOST': os.getenv('DB_HOST', 'localhost'),
+        'PORT': os.getenv('DB_PORT', '3306'),
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'use_unicode': True,
+        },
     }
 }
 
@@ -136,6 +144,12 @@ REST_FRAMEWORK = {
 
 # 自定义用户模型
 AUTH_USER_MODEL = 'auth_app.CustomUser'
+
+# 认证后端
+AUTHENTICATION_BACKENDS = [
+    'auth_app.backends.PhoneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
 
 # 跨域配置
 CORS_ALLOW_ALL_ORIGINS = True
